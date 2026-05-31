@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Stint+Ultra+Condensed&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Mon Entreprise — Rebecca Bosake</title>
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      h1, h3 { font-family: "Staatliches", sans-serif; }
+      h2, span { font-family: "Stint Ultra Condensed", serif; font-weight: 100; text-transform: uppercase; }
+      h4, li, p { font-family: sans-serif; }
+
+      body {
+        background-image: url('https://files.catbox.moe/drjxhx.png');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        overflow-x: hidden;
+      }
+      #smooth-wrapper, #smooth-content { background: transparent; }
+      .page1, .page2, .page3, .page4 { background: transparent; }
+
+      .navbar { background: transparent; }
+
+      .buttondiv { transition: transform 220ms ease; }
+      .links { position: relative; }
+      .links > * { display: block; }
+      @media (min-width: 768px) {
+        .links > *:first-child { position: relative; z-index: 2; opacity: 1; }
+        .links > *:nth-child(2) { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; }
+      }
+
+      .module-card {
+        border-left: 2px solid rgba(255,255,255,0.15);
+        padding: 1.5rem 1.8rem;
+        background: rgba(255,255,255,0.03);
+        transition: border-color 0.3s;
+      }
+      .module-card:hover { border-color: rgba(255,255,255,0.45); }
+      .module-card ul { list-style: none; padding: 0; }
+      .module-card li { padding-left: 1.2rem; position: relative; margin-bottom: 0.4rem; }
+      .module-card li::before { content: '▹'; position: absolute; left: 0; color: rgba(255,255,255,0.4); }
+
+      .mission-card {
+        border: 1px solid rgba(255,255,255,0.08);
+        padding: 1.8rem;
+        background: rgba(255,255,255,0.03);
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.3s;
+      }
+      .mission-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 100%; height: 2px;
+        background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
+        transform: scaleX(0); transform-origin: left;
+        transition: transform 0.35s;
+      }
+      .mission-card:hover { border-color: rgba(255,255,255,0.3); }
+      .mission-card:hover::before { transform: scaleX(1); }
+
+      .tool-item {
+        display: flex; align-items: center; gap: 1rem;
+        padding: 1.1rem 1.4rem;
+        border-left: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.03);
+        transition: border-color 0.3s;
+      }
+      .tool-item:hover { border-color: rgba(255,255,255,0.5); }
+
+      .tl-item {
+        display: flex; gap: 2rem; padding: 1.8rem; margin-bottom: 1rem;
+        border: 1px solid rgba(255,255,255,0.08);
+        transition: border-color 0.3s, transform 0.3s;
+      }
+      .tl-item:hover { border-color: rgba(255,255,255,0.25); transform: translateX(6px); }
+
+      .hbox {
+        border-left: 2px solid rgba(255,255,255,0.3);
+        padding: 1.4rem 1.7rem;
+        background: rgba(255,255,255,0.04);
+        margin: 2rem 0;
+      }
+
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+      .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+      .image-div { overflow: hidden; }
+    
+      .gallery-thumb{
+  width:120px;
+  height:80px;
+  object-fit:cover;
+  flex-shrink:0;
+  cursor:pointer;
+  opacity:.65;
+  border:2px solid transparent;
+  transition:.3s;
+}
+
+.gallery-thumb:hover{
+  opacity:1;
+}
+
+.gallery-thumb.active{
+  opacity:1;
+  border-color:rgba(255,255,255,.8);
+}
+
+#galleryThumbs::-webkit-scrollbar{
+  height:5px;
+}
+
+#galleryThumbs::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.25);
+}
+
+.gallery-main{
+  backdrop-filter:blur(6px);
+}
+    </style>
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar px-[2vw] md:px-[1.5vw] h-[10vh] md:h-[16vh] w-full fixed z-[100] top-0 left-0 flex items-center justify-between">
+      <div class="name flex flex-col">
+        <h3 class="text-[6vw] md:text-[2.3vw] leading-[1] text-white">Rebecca Bosake</h3>
+        <h2 class="text-[4.2vw] md:text-[1.6vw] text-[#C5E0F1] leading-[1]">Mon Entreprise</h2>
+      </div>
+      <div class="navlinks hidden md:flex items-center gap-[2.5vw]">
+        <div class="links cursor-pointer h-[2.6rem] overflow-hidden" data-scroll-to="#hero">
+          <h3 class="text-white text-[1.3vw] leading-[1]">Accueil</h3>
+          <h3 class="text-white text-[1.3vw] leading-[1]">Accueil</h3>
+        </div>
+        <div class="links cursor-pointer h-[2.6rem] overflow-hidden" data-scroll-to="#missions">
+          <h3 class="text-white text-[1.3vw] leading-[1]">Missions</h3>
+          <h3 class="text-white text-[1.3vw] leading-[1]">Missions</h3>
+        </div>
+        <div class="links cursor-pointer h-[2.6rem] overflow-hidden" data-scroll-to="#outils">
+          <h3 class="text-white text-[1.3vw] leading-[1]">Outils</h3>
+          <h3 class="text-white text-[1.3vw] leading-[1]">Outils</h3>
+        </div>
+        <a href="./index.html" class="buttondiv border border-white cursor-pointer px-[2vw] py-[0.65vw] bg-black/40">
+          <div class="links cursor-pointer h-[2.6rem] overflow-hidden">
+            <h2 class="text-white text-[1.3vw] leading-[1]">Portfolio</h2>
+            <h2 class="text-white text-[1.3vw] leading-[1]">Portfolio</h2>
+          </div>
+        </a>
+      </div>
+      <div class="mobilenav md:hidden">
+        <a href="./index.html" class="buttondiv border border-white cursor-pointer px-[4vw] py-[1.5vw] bg-black/40 block">
+          <div class="links cursor-pointer h-[2rem] overflow-hidden">
+            <h2 class="text-white text-[4vw] leading-[1]">Retour</h2>
+            <h2 class="text-white text-[4vw] leading-[1]">Retour</h2>
+          </div>
+        </a>
+      </div>
+    </nav>
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+
+        <!-- PAGE 1 — HERO + PRÉSENTATION ENTREPRISE -->
+        <div id="hero" class="page1 h-[200vh] w-full relative">
+          <div class="image-div h-screen w-full">
+            <img
+              data-speed="0.91"
+              class="scaleImage h-screen w-full scale-[1.16] object-cover"
+              data-src="https://files.catbox.moe/mmikns.png"
+              alt=""
+            />
+          </div>
+
+          <div class="upperdiv px-[2vw] md:px-[1.5vw] h-full w-full absolute top-0 left-0">
+
+            <!-- TITRE PRINCIPAL -->
+            <div class="landing-div py-[1.5vw] flex items-end h-screen w-full">
+              <div class="bottomtext w-full pb-[6vw] md:pb-[0vw] flex md:flex-row flex-col items-stretch justify-between">
+                <div class="maintext mb-[2.1vw] md:mb-[0vw] overflow-hidden">
+                  <h1 class="md:text-[7vw] text-[13vw] leading-[0.9] text-white">
+                    Mon Entreprise<br /><span>Bouygues Construction IT</span>
+                  </h1>
+                </div>
+                <div class="subtext w-[90%] md:w-[32%] flex flex-col justify-between">
+                  <div class="uppertext">
+                    <h4 class="text-white text-[3.5vw] md:text-[1.17vw] leading-[1.05]">
+                      Bouygues Construction IT — Ma DSI en alternance. Gestion de parc, ticketing, support utilisateur et infrastructure réseau. Là où la théorie devient réalité.
+                    </h4>
+                  </div>
+                  <div class="buttons flex mt-[2.5vw] md:mt-[0vw] gap-[3vw] md:gap-[1.5vw]">
+                    <div class="buttondiv border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]" data-scroll-to="#entreprise">
+                      <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                        <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Mes missions</h2>
+                        <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Mes missions</h2>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION ENTREPRISE : même layout "À propos" -->
+            <div id="entreprise" class="about py-[1.5vw] h-screen flex flex-col justify-end w-full">
+              <div class="uppertext overflow-hidden">
+                <h3 class="text-[10vw] md:text-[5.7vw] leading-[1.2] text-white entreprise-title">
+                  Bouygues <span>Construction IT</span>
+                </h3>
+              </div>
+              <div class="mainAbout h-[85vh] md:h-[70vh] w-full flex md:flex-row flex-col justify-between">
+                <!-- Grand cadre image gauche -->
+                <div class="aboutimg overflow-hidden h-[40%] md:h-full w-full md:w-[65%]">
+                  <img
+                    data-speed="0.8"
+                    class="h-full scale-[1.1] w-full object-cover"
+                    data-src="https://files.catbox.moe/1f5iay.jpg"
+                    alt="Bouygues Construction IT"
+                  />
+                </div>
+                <!-- Texte droit -->
+                <div class="abouttext py-[4.2vw] md:py-[0vw] md:h-full h-[60%] w-full md:w-[32%] flex flex-col justify-between">
+                  <div class="normalIntro flex flex-col gap-[2.5vw] md:gap-[1vw]">
+                    <h4 class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw] reveal">
+                      <strong>Bouygues Construction</strong> est l'un des leaders mondiaux de la construction et des travaux publics. Sa DSI gère l'ensemble des systèmes d'information du groupe à l'échelle internationale.
+                    </h4>
+                    <h4 class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw] reveal">
+                      Intégrée en <strong>alternance BTS SIO SISR</strong>, j'interviens au sein du service informatique sur des missions concrètes : gestion de parc, support utilisateur et suivi des incidents via GLPI.
+                    </h4>
+                    <h4 class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw] reveal">
+                      Travailler avec des <strong>restrictions sécuritaires strictes</strong> m'a appris à opérer avec méthode et à comprendre pourquoi la cybersécurité est au cœur de chaque décision IT.
+                    </h4>
+                  </div>
+                  <div class="funfact reveal">
+                    <h2 class="text-white text-[7vw] md:text-[2vw]">Mon rôle</h2>
+                    <h4 class="text-white leading-[1.22] text-[3.5vw] md:text-[1.23vw]">
+                      Technicienne Support IT en alternance.<br/>Gestion parc, ticketing, infrastructure.
+                    </h4>
+                  </div>
+                  <div class="school-company-buttons mt-[3vw] md:mt-[2vw] flex gap-[2vw] md:gap-[1.5vw] reveal">
+                    <div class="buttondiv flex-1 border border-white cursor-pointer px-[2vw] py-[1.5vw] md:py-[0.65vw]" data-scroll-to="#missions">
+                      <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Missions</h2>
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Missions</h2>
+                      </div>
+                    </div>
+                    <div class="buttondiv flex-1 border border-white cursor-pointer px-[2vw] py-[1.5vw] md:py-[0.65vw] bg-black/40" data-scroll-to="#outils">
+                      <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Outils</h2>
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Outils</h2>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2 — MISSIONS -->
+        <div id="missions" class="page2 relative w-full">
+          <div class="px-[2vw] md:px-[1.5vw] py-[18vh] md:py-[20vh]">
+
+            <div class="heading mb-[4vw] md:mb-[2vw] overflow-hidden">
+              <h3 class="text-white leading-[1.05] text-[10vw] md:text-[6vw] reveal">
+                Mes <span>Missions</span>
+              </h3>
+              <h4 class="text-white text-[3.5vw] md:text-[1.2vw] mt-[1vw] reveal">Missions concrètes en environnement professionnel réel</h4>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-[2vw] md:gap-[1.5vw] mb-[4vw]">
+              <div class="mission-card reveal">
+                <h2 class="text-white text-[4vw] md:text-[1.4vw] mb-[0.5vw]">MISSION 01</h2>
+                <h3 class="text-white text-[5vw] md:text-[2vw] mb-[1vw]">Gestion du parc IT avec GLPI</h3>
+                <h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.5] mb-[1.5vw]">Mission principale : administration et suivi de l'ensemble du parc informatique via GLPI.</h4>
+                <ul class="list-none">
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Inventaire et mise à jour du matériel</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Suivi du cycle de vie des équipements</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Affectation des postes aux utilisateurs</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Gestion des licences logicielles</li>
+                </ul>
+              </div>
+              <div class="mission-card reveal" style="transition-delay:0.1s">
+                <h2 class="text-white text-[4vw] md:text-[1.4vw] mb-[0.5vw]">MISSION 02</h2>
+                <h3 class="text-white text-[5vw] md:text-[2vw] mb-[1vw]">Ticketing & Support utilisateur</h3>
+                <h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.5] mb-[1.5vw]">Traitement des demandes et incidents remontés par les collaborateurs du groupe.</h4>
+                <ul class="list-none">
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Réception et qualification des tickets</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Diagnostic & résolution des incidents</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Escalade vers les équipes N2/N3</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Suivi et clôture des demandes</li>
+                </ul>
+              </div>
+              <div class="mission-card reveal">
+                <h2 class="text-white text-[4vw] md:text-[1.4vw] mb-[0.5vw]">MISSION 03</h2>
+                <h3 class="text-white text-[5vw] md:text-[2vw] mb-[1vw]">Maintenance des postes</h3>
+                <h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.5] mb-[1.5vw]">Interventions techniques sur les équipements des utilisateurs finaux.</h4>
+                <ul class="list-none">
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Installation & configuration des postes</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Mise à jour des systèmes Windows</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Déploiement de logiciels métier</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Documentation des interventions</li>
+                </ul>
+              </div>
+              <div class="mission-card reveal" style="transition-delay:0.1s">
+                <h2 class="text-white text-[4vw] md:text-[1.4vw] mb-[0.5vw]">MISSION 04</h2>
+                <h3 class="text-white text-[5vw] md:text-[2vw] mb-[1vw]">Documentation & Procédures</h3>
+                <h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.5] mb-[1.5vw]">Contribution à la base de connaissances du service IT.</h4>
+                <ul class="list-none">
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Rédaction de procédures techniques</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Mise à jour des fiches d'intervention</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Création de guides utilisateurs</li>
+                  <li class="text-white text-[3vw] md:text-[1vw] leading-[1.7] pl-[1.2rem] relative before:content-['▹'] before:absolute before:left-0 before:text-white/40">Reporting d'activité</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Hbox -->
+            <div class="hbox reveal">
+              <h4 class="text-white text-[3.2vw] md:text-[1.1vw] leading-[1.6]">
+                <strong>Ce que l'alternance m'apprend vraiment :</strong> au-delà des missions techniques, je comprends comment une DSI fonctionne — les processus ITIL, la gestion des priorités, les contraintes de sécurité. C'est une formation dans la formation.
+              </h4>
+            </div>
+          </div>
+        </div>
+      <!-- GALERIE PHOTO -->
+<section id="galerie" class="w-full py-[8vh]">
+
+  <div class="gallery-wrapper reveal max-w-[1100px] mx-auto px-4">
+
+    <!-- Image principale -->
+    <div class="gallery-main overflow-hidden">
+      <img
+        id="mainGalleryImage"
+        src="https://files.catbox.moe/n02crd.webp"
+        class="w-full h-[300px] md:h-[450px] object-contain cursor-pointer"
+        alt=""
+      />
+    </div>
+
+    <!-- Description -->
+    <div class="text-center py-4">
+      <p
+        id="galleryDescription"
+        class="text-white text-[3.8vw] md:text-[1vw] opacity-80"
+      >
+        Bouygues Construction IT
+      </p>
+    </div>
+
+    <!-- Miniatures -->
+    <div
+      id="galleryThumbs"
+      class="flex gap-2 overflow-x-auto pb-2"
+    ></div>
+
+  </div>
+
+</section>
+        <!-- PAGE 3 — OUTILS -->
+        <div id="outils" class="page3 relative w-full">
+          <div class="px-[2vw] md:px-[1.5vw] pb-[6vh]">
+
+            <div class="heading mb-[4vw] md:mb-[2vw]">
+              <h3 class="text-white leading-[1.05] text-[10vw] md:text-[6vw] reveal">Outils & <span>Technologies</span></h3>
+              <h4 class="text-white text-[3.5vw] md:text-[1.2vw] mt-[1vw] reveal">Les outils utilisés au quotidien en entreprise</h4>
+            </div>
+
+            <!-- Grille outils -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-[2vw] md:gap-[1vw] mb-[4vw]">
+  <div class="tool-item reveal"><i class="fa-solid fa-ticket" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">GLPI</h3></div>
+  <div class="tool-item reveal" style="transition-delay:0.05s"><i class="fa-brands fa-windows" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">Windows 10/11</h3></div>
+  <div class="tool-item reveal" style="transition-delay:0.1s"><i class="fa-solid fa-server" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">Windows Server</h3></div>
+  <div class="tool-item reveal" style="transition-delay:0.15s"><i class="fa-solid fa-folder" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">Active Directory</h3></div>
+  <div class="tool-item reveal" style="transition-delay:0.2s"><i class="fa-solid fa-envelopes-bulk" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">Office 365</h3></div>
+  <div class="tool-item reveal" style="transition-delay:0.25s"><i class="fa-solid fa-lock" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">VPN Entreprise</h3></div>
+  <div class="tool-item reveal" style="transition-delay:0.3s"><i class="fa-solid fa-globe" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">Réseau LAN/WAN</h3></div>
+  <div class="tool-item reveal" style="transition-delay:0.35s"><i class="fa-solid fa-signal" style="color:rgb(116,192,252); font-size:clamp(1.2rem,2vw,1.8rem);"></i><h3 class="text-white text-[3.5vw] md:text-[1.3vw]">Supervision réseau</h3></div>
+</div>
+
+            <!-- 3 cards compétences -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-[2vw] md:gap-[1.5vw] mb-[6vw]">
+  <div class="module-card reveal">
+    <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]"><i class="fa-solid fa-user-lock" style="color: rgb(116, 192, 252);"></i>   Sécurité réelle</h2>
+    <h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Travailler dans un SI avec des restrictions strictes m'a appris pourquoi chaque mesure de sécurité existe. La théorie prend tout son sens.</h4>
+  </div>
+  <div class="module-card reveal" style="transition-delay:0.1s">
+    <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]"><i class="fa-solid fa-people-arrows" style="color:rgb(116,192,252); margin-right:0.5rem;"></i>Communication tech</h2>
+    <h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Expliquer un problème à un utilisateur non-technicien : une compétence clé que l'école ne peut pas vraiment enseigner.</h4>
+  </div>
+  <div class="module-card reveal" style="transition-delay:0.2s">
+    <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]"><i class="fa-solid fa-bolt" style="color:rgb(116,192,252); margin-right:0.5rem;"></i>Gestion des priorités</h2>
+    <h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Trier les urgences, gérer plusieurs tickets en parallèle, savoir escalader. La réalité opérationnelle d'un service IT.</h4>
+  </div>
+</div>
+
+            <!-- Bouton retour centré -->
+            <div class="flex justify-center pb-[8vh] reveal">
+              <a href="./index.html" class="buttondiv border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]">
+                <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                  <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Retour au portfolio</h2>
+                  <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Retour au portfolio</h2>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- fin smooth-content -->
+    </div><!-- fin smooth-wrapper -->
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, ScrollToPlugin);
+
+      const smoother = ScrollSmoother.create({ smooth: 1, effects: true, smoothTouch: 0.1 });
+
+      // Lazy load
+      document.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; });
+
+      // Titre animation
+      const landingText = SplitText.create(".maintext h1", { type: "chars", mask: "chars" });
+      gsap.from(landingText.chars, { y: "100%", duration: 1.3, ease: "power2.out", stagger: 0.03, delay: 0.3 });
+
+      // Navbar hide/show
+      let lastScrollY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > lastScrollY) gsap.to("nav", { y: "-100%", duration: 0.5, ease: "power2.out" });
+        else gsap.to("nav", { y: "0%", duration: 0.5, ease: "power2.out" });
+        lastScrollY = window.scrollY;
+      });
+
+      // Hover links
+      document.querySelectorAll(".links").forEach(link => {
+        const first = link.querySelector("h3:nth-child(1), h2:nth-child(1)");
+        const second = link.querySelector("h3:nth-child(2), h2:nth-child(2)");
+        if (!first || !second) return;
+        const up = SplitText.create(first, { type: "chars" });
+        const down = SplitText.create(second, { type: "chars" });
+        let animating = false;
+        link.addEventListener("mouseenter", () => {
+          if (animating) return;
+          gsap.to(up.chars,   { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          animating = true;
+        });
+        link.addEventListener("mouseleave", () => {
+          gsap.to(up.chars,   { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut", onComplete: () => animating = false });
+        });
+      });
+
+      // Hover buttons
+      document.querySelectorAll(".buttondiv").forEach(btn => {
+        const first = btn.querySelector("h2:nth-child(1)");
+        const second = btn.querySelector("h2:nth-child(2)");
+        if (!first || !second) return;
+        const up = SplitText.create(first, { type: "chars" });
+        const down = SplitText.create(second, { type: "chars" });
+        let animating = false;
+        btn.addEventListener("mouseenter", () => {
+          if (animating) return;
+          gsap.to(up.chars,   { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          animating = true;
+        });
+        btn.addEventListener("mouseleave", () => {
+          gsap.to(up.chars,   { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut", onComplete: () => animating = false });
+        });
+      });
+
+      // Scroll to
+      document.querySelectorAll("[data-scroll-to]").forEach(el => {
+        el.addEventListener("click", () => {
+          gsap.to(window, { duration: 0.8, scrollTo: el.dataset.scrollTo, ease: "power2.out" });
+        });
+      });
+
+      // Reveal scroll
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal, .reveal-left").forEach(el => obs.observe(el));
+    
+    /* ===========================
+   GALERIE AUTOMATIQUE
+=========================== */
+
+const galleryItems = [
+
+  // ENTREPRISE
+
+  {
+    src:"https://files.catbox.moe/n02crd.webp",
+    desc:"BOUYGUES CONSTRUCTION"
+  },
+
+  {
+    src:"https://files.catbox.moe/946t7t.png",
+    desc:"BOUYGUES CONSTRUCTION"
+  },
+
+  {
+    src:"https://files.catbox.moe/72k5f4.png",
+    desc:"BOUYGUES CONSTRUCTION"
+  },
+
+  {
+    src:"https://files.catbox.moe/nwor7l.png",
+    desc:"BOUYGUES CONSTRUCTION"
+  },
+
+  {
+    src:"https://files.catbox.moe/9tc03d.png",
+    desc:"BOUYGUES CONSTRUCTION"
+  },
+
+  {
+    src:"https://files.catbox.moe/4xz3pz.png",
+    desc:"BOUYGUES CONSTRUCTION"
+  },
+
+  // BUREAU
+
+  {
+    src:"https://files.catbox.moe/jm7ttb.png",
+    desc:"MON BUREAU"
+  },
+
+  {
+    src:"https://files.catbox.moe/50y5g2.png",
+    desc:"MON BUREAU"
+  },
+
+  {
+    src:"https://files.catbox.moe/r3xf9u.png",
+    desc:"MON BUREAU"
+  },
+
+  // ÉQUIPE
+
+  {
+    src:"https://files.catbox.moe/k40347.jpg",
+    desc:"MON ÉQUIPE"
+  },
+
+  {
+    src:"https://files.catbox.moe/t3gr44.png",
+    desc:"MON ÉQUIPE"
+  },
+
+  {
+    src:"https://files.catbox.moe/ccxoz4.jpg",
+    desc:"MON ÉQUIPE"
+  },
+
+  {
+    src:"https://files.catbox.moe/inx38k.png",
+    desc:"MON ÉQUIPE"
+  },
+
+  {
+    src:"https://files.catbox.moe/3y6in3.png",
+    desc:"MON ÉQUIPE"
+  }
+
+];
+
+const mainGalleryImage =
+document.getElementById("mainGalleryImage");
+
+const galleryDescription =
+document.getElementById("galleryDescription");
+
+const galleryThumbs =
+document.getElementById("galleryThumbs");
+
+let currentImage = 0;
+
+galleryItems.forEach((item,index)=>{
+
+  const thumb =
+  document.createElement("img");
+
+  thumb.src = item.src;
+
+  thumb.className =
+  "gallery-thumb";
+
+  if(index===0)
+  thumb.classList.add("active");
+
+  thumb.addEventListener("click",()=>{
+
+    currentImage = index;
+
+    updateGallery();
+
+  });
+
+  galleryThumbs.appendChild(thumb);
+
+});
+
+function updateGallery(){
+
+  mainGalleryImage.src =
+  galleryItems[currentImage].src;
+
+  galleryDescription.textContent =
+  galleryItems[currentImage].desc;
+
+  document
+  .querySelectorAll(".gallery-thumb")
+  .forEach((thumb,index)=>{
+
+    thumb.classList.toggle(
+      "active",
+      index===currentImage
+    );
+
+  });
+
+}
+
+setInterval(()=>{
+
+  currentImage++;
+
+  if(currentImage>=galleryItems.length){
+
+    currentImage=0;
+
+  }
+
+  updateGallery();
+
+},5000);
+
+
+/* ===========================
+   LIGHTBOX
+=========================== */
+
+const lightbox =
+document.getElementById("lightbox");
+
+const lightboxImage =
+document.getElementById("lightboxImage");
+
+mainGalleryImage.addEventListener("click",()=>{
+
+  lightboxImage.src =
+  mainGalleryImage.src;
+
+  lightbox.classList.remove("hidden");
+
+  lightbox.classList.add("flex");
+
+});
+
+lightbox.addEventListener("click",()=>{
+
+  lightbox.classList.remove("flex");
+
+  lightbox.classList.add("hidden");
+
+});
+    </script>
+  </body>
+</html>

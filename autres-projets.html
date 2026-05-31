@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Stint+Ultra+Condensed&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Projets Linux — Rebecca Bosake</title>
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background-image: url('https://files.catbox.moe/drjxhx.png'); background-size: cover; background-attachment: fixed; background-position: center; overflow-x: hidden; color: white; }
+      h1, h3 { font-family: "Staatliches", sans-serif; }
+      h2 { font-family: "Stint Ultra Condensed", serif; text-transform: uppercase; }
+      nav { backdrop-filter: blur(12px); }
+      .hero-title { font-size: clamp(3rem, 6vw, 6rem); line-height: 1; }
+      .project { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: all 0.4s ease; }
+      .project:hover { transform: translateY(-10px); border-color: rgba(255,255,255,0.3); }
+      .img-container { overflow: hidden; }
+      .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+      .project:hover img { transform: scale(1.1); }
+      .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+      .tag { border: 1px solid rgba(255,255,255,0.2); padding: 0.3rem 0.8rem; font-size: 0.8rem; font-family: sans-serif; }
+
+      /* OVERLAY */
+      .projects-overlay { display: none; position: fixed; inset: 0; z-index: 400; }
+      .projects-overlay.open { display: block; }
+      .infoverview { display: flex; flex-direction: column; padding: 4vw 2vw; height: 100%; width: 100%; position: absolute; top: 0; left: 0; z-index: 2; }
+      @media(min-width:768px) { .infoverview { flex-direction: row; padding: 2vw 1.5vw; } }
+      .left-part { height: 48%; width: 100%; }
+      @media(min-width:768px) { .left-part { height: 100%; width: 44%; } }
+      .right-part { height: 52%; width: 100%; display: flex; align-items: flex-end; }
+      @media(min-width:768px) { .right-part { height: 100%; width: 56%; } }
+      .projectoverlay { position: absolute; inset: 0; display: flex; }
+      .colordivs { height: 100%; width: 20%; background: #242A23; transform: translateY(100%); }
+
+      /* BTN LIRE */
+      .btn-lire { display: inline-block; border: 1px solid white; padding: 0.65rem 1.6rem; cursor: pointer; font-family: "Staatliches", sans-serif; font-size: clamp(1rem, 1.3vw, 1.4rem); letter-spacing: 1px; transition: background 0.3s, color 0.3s; background: transparent; color: white; margin-top: 1.5rem; }
+      .btn-lire:hover { background: white; color: #242A23; }
+
+      /* scrollbar */
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); }
+    </style>
+  </head>
+  <body>
+
+    <!-- OVERLAY (même structure que l'index) -->
+    <div class="projects-overlay" id="projectsOverlay">
+      <div class="infoverview">
+        <!-- LEFT -->
+        <div class="left-part">
+          <div class="closeBtn w-fit border border-white cursor-pointer px-[3vw] md:px-[2vw] py-[0.8vw] md:py-[0.65vw] hover:bg-white hover:text-black transition-all" style="display:inline-block;">
+            <h2 style="font-size:clamp(0.9rem,1.3vw,1.3rem); line-height:1; color:white; font-family:'Stint Ultra Condensed',serif; text-transform:uppercase; padding:0.3rem 0;">← Retour aux projets</h2>
+          </div>
+          <div class="heading" id="overlayHeading" style="margin-top: clamp(1.5rem,2.5vw,3rem);"></div>
+          <div class="projectflip" style="margin-top:clamp(1.5rem,2.7vw,3rem); height:55%; width:100%;">
+            <div class="project-img" id="overlayImg" style="overflow:hidden; height:100%; width:100%;"></div>
+          </div>
+        </div>
+        <!-- RIGHT -->
+        <div class="right-part">
+          <div class="right-part-wrapper" id="overlayRight" style="padding: 0 2vw; width:100%;"></div>
+        </div>
+      </div>
+      <!-- Colonnes animées -->
+      <div class="projectoverlay">
+        <div class="colordivs"></div>
+        <div class="colordivs"></div>
+        <div class="colordivs"></div>
+        <div class="colordivs"></div>
+        <div class="colordivs"></div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full flex justify-between items-center px-[3vw] py-[1.5vw] z-50">
+      <div class="flex flex-col">
+        <h3 class="text-[5vw] md:text-[2.3vw] leading-[1]">Rebecca Bosake</h3>
+        <h2 style="font-family:'Stint Ultra Condensed',serif; color:#C5E0F1; font-size:clamp(0.9rem,1.6vw,1.4rem); line-height:1; text-transform:uppercase;">Autres Projets</h2>
+      </div>
+      <a href="./index.html" class="border border-white px-[2vw] py-[0.5vw] hover:bg-white hover:text-black transition" style="font-family:'Staatliches',sans-serif; font-size:clamp(1rem,1.3vw,1.4rem);">Retour
+      </a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="pt-[15vh] px-[5vw]">
+      <h1 class="hero-title">Projets <span style="color:#C5E0F1;">Linux</span></h1>
+      <p class="text-white/70 mt-[1vw]" style="font-family:sans-serif; font-size:1.2rem;">Administration système • Sécurité • Infrastructure</p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="px-[5vw] mt-[6vw] space-y-[5vw]">
+
+      <!-- PROJECT 1 -->
+      <div class="project reveal md:flex" id="card-0">
+        <div class="md:w-1/2 img-container" style="min-height:280px;">
+          <img src="https://files.catbox.moe/eri3xl.jpg" alt="Gestion fichiers Linux" />
+        </div>
+        <div class="md:w-1/2 p-[4vw] flex flex-col justify-center">
+          <h2 class="text-[2rem] mb-[1vw]">Gestion fichiers & droits Linux</h2>
+          <p class="text-white/70 leading-[1.6] mb-[2vw]" style="font-family:sans-serif;">
+            Projet d'administration Linux centré sur la gestion des fichiers, permissions,
+            droits utilisateurs et sécurisation du système.
+            Manipulation avancée de chmod, chown et structure système.
+          </p>
+          <div class="flex gap-[1vw] flex-wrap mb-[1.5vw]">
+            <span class="tag">Linux</span>
+            <span class="tag">Permissions</span>
+            <span class="tag">chmod</span>
+            <span class="tag">chown</span>
+          </div>
+          <button class="btn-lire" onclick="openProject(0)">Lire la description</button>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project reveal md:flex" id="card-1">
+        <div class="md:w-1/2 img-container" style="min-height:280px;">
+          <img src="https://files.catbox.moe/chan2v.jpg" alt="Gestion utilisateurs Linux" />
+        </div>
+        <div class="md:w-1/2 p-[4vw] flex flex-col justify-center">
+          <h2 class="text-[2rem] mb-[1vw]">Gestion utilisateurs & groupes</h2>
+          <p class="text-white/70 leading-[1.6] mb-[2vw]" style="font-family:sans-serif;">
+            Création et gestion d'utilisateurs sous Linux, administration des groupes,
+            attribution des droits et sécurisation des environnements multi-utilisateurs.
+          </p>
+          <div class="flex gap-[1vw] flex-wrap mb-[1.5vw]">
+            <span class="tag">Users</span>
+            <span class="tag">Groups</span>
+            <span class="tag">Security</span>
+            <span class="tag">Linux Admin</span>
+          </div>
+          <button class="btn-lire" onclick="openProject(1)">Lire la description</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative mt-[10vw] text-center overflow-hidden py-[6vw]">
+      <h3 class="text-white font-bold text-[8vw] md:text-[5vw] leading-[1] tracking-[2px]">
+        REBECCA BOSAKE
+      </h3>
+      <div class="absolute left-1/2 top-[55%] -translate-x-1/2 z-20
+                  bg-gradient-to-b from-gray-600/70 to-black/90
+                  px-[3vw] py-[2vw] border border-white/20 backdrop-blur-md">
+        <p class="text-white text-[3.5vw] md:text-[1.2vw]">
+          Merci d'avoir visité !
+        </p>
+      </div>
+    </footer>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
+
+      // Données projets (depuis main.js)
+      const projects = [
+        {
+          title: "Gestion Fichiers <br>& Droits",
+          link: "./public/doc/TP_Gestion_Fichiers_Resume.pdf",
+          year: 2025,
+          tagline: "Maîtrise avancée des fichiers, de l'archivage et des permissions.",
+          description: "Ce projet complet couvre l'ensemble des compétences essentielles pour la gestion de fichiers et la sécurité sous Linux. Il s'agit d'un travail approfondi sur cinq parties : manipulation de fichiers, traitement de données textuelles, archivage/compression, automatisation par scripts, et gestion avancée des droits d'accès.",
+          techStack: ["Manipulation fichiers et scripts", "grep, awk, sed", "tar, gzip, bzip2", "permissions", "bits spéciaux"],
+          highlights: [
+            "Gestion avancée du système de fichiers et traitement de données sous Linux (arborescences, pipelines, awk)",
+            "Scripts Bash robustes et automatisation des tâches (cron)",
+            "Sécurité et permissions Linux avancées (chmod, bits spéciaux, archivage compressé)",
+          ],
+          img: "https://files.catbox.moe/eri3xl.jpg"
+        },
+        {
+          title: "Gestion Users & <br>Groupes",
+          link: "./public/doc/Resume_TP_Gestion_Utilisateurs_Groupes_Rebecca_Bosake.pdf",
+          year: 2025,
+          tagline: "Gestion sécurisée multi-utilisateurs sous Linux.",
+          description: "Ce projet m'a permis de mettre en place une gestion sécurisée des utilisateurs et groupes sous Linux, avec configuration avancée des permissions (SetGID, Sticky Bit), organisation des accès par département et vérification finale des droits via audit système.",
+          techStack: ["Linux", "Shell Scripting", "Permissions", "User Management"],
+          highlights: [
+            "Gestion avancée des utilisateurs et groupes Linux",
+            "Configuration sécurisée des permissions (chmod, chown, chgrp)",
+            "Mise en place de droits avancés (setgid, sticky bit)",
+          ],
+          img: "https://files.catbox.moe/chan2v.jpg"
+        }
+      ];
+
+      const overlay = document.getElementById('projectsOverlay');
+      const overlayHeading = document.getElementById('overlayHeading');
+      const overlayRight = document.getElementById('overlayRight');
+      const overlayImgDiv = document.getElementById('overlayImg');
+      const closeBtn = document.querySelector('.closeBtn');
+      const colordivs = document.querySelectorAll('.colordivs');
+
+      gsap.set(colordivs, { y: "100%" });
+
+      function openProject(index) {
+        const p = projects[index];
+        const cardImg = document.querySelector(`#card-${index} .img-container img`);
+
+        // Remplir le heading
+        overlayHeading.innerHTML = `
+          <h3 class="projecttitle" style="font-family:'Staatliches',sans-serif; font-size:clamp(2.5rem,5vw,6rem); line-height:1; color:white;">${p.title}</h3>
+          <div style="display:flex; align-items:center; gap:2vw; margin-top:1vw;">
+            <h2 class="projectyear" style="font-family:'Stint Ultra Condensed',serif; font-size:clamp(1.5rem,2vw,2.5rem); color:white;">${p.year}</h2>
+            <h4 class="projectshorttag" style="font-family:sans-serif; font-size:clamp(0.8rem,1.3vw,1.2rem); color:white; line-height:1.2;">${p.tagline}</h4>
+          </div>
+          <div style="margin-top:clamp(1rem,1vw,2rem);">
+            <a href="${p.link}" download class="livelink" style="display:inline-block; margin-top:0.8rem; border:1px solid white; padding:0.65rem 1.6rem; font-family:'Stint Ultra Condensed',serif; font-size:clamp(0.9rem,1.3vw,1.3rem); text-transform:uppercase; color:white; text-decoration:none; transition:background 0.3s, color 0.3s;" onmouseover="this.style.background='white';this.style.color='#242A23'" onmouseout="this.style.background='transparent';this.style.color='white'">
+              ↓ Télécharger le PDF
+            </a>
+          </div>
+        `;
+
+        // Remplir le right
+        overlayRight.innerHTML = `
+          <div style="padding: 0 2vw;">
+            <div class="description">
+              <h2 style="font-family:'Stint Ultra Condensed',serif; font-size:clamp(1.5rem,2.5vw,3rem); color:white; text-transform:uppercase;">description</h2>
+              <p style="font-family:sans-serif; font-size:clamp(0.85rem,1.2vw,1.1rem); margin-top:1.3vw; color:white; line-height:1.5;">${p.description}</p>
+            </div>
+            <div style="margin-top:2vw; display:flex; flex-direction:column; gap:1vw;">
+              <div>
+                <h2 style="font-family:'Stint Ultra Condensed',serif; font-size:clamp(1.2rem,1.8vw,2rem); color:white; text-transform:uppercase;">Tech Stack</h2>
+                <div style="margin-top:0.5vw; display:flex; flex-direction:column; gap:0.2vw;">
+                  ${p.techStack.map(t => `<p style="font-family:sans-serif; font-size:clamp(0.75rem,0.8vw,0.9rem); color:white; line-height:1.3;">${t}</p>`).join('')}
+                </div>
+              </div>
+              <div style="margin-top:1vw;">
+                <h2 style="font-family:'Stint Ultra Condensed',serif; font-size:clamp(1.2rem,1.8vw,2rem); color:white; text-transform:uppercase;">Highlights</h2>
+                <div style="margin-top:0.5vw; display:flex; flex-direction:column; gap:0.4vw;">
+                  ${p.highlights.map(h => `<p style="font-family:sans-serif; font-size:clamp(0.8rem,1vw,1rem); color:white; line-height:1.3;">▹ ${h}</p>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Mettre l'image dans l'overlay
+        overlayImgDiv.innerHTML = `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;" />`;
+
+        // Cacher les éléments avant animation
+        gsap.set(['.closeBtn', '.livelink', '.description h2', overlayRight], { autoAlpha: 0 });
+
+        // Ouvrir overlay
+        overlay.classList.add('open');
+
+        // Animation colonnes + reveal
+        gsap.timeline()
+          .to(colordivs, {
+            y: "0%",
+            duration: 1,
+            stagger: { each: 0.07, from: "edges" },
+            ease: "power2.inOut"
+          })
+          .to(['.closeBtn', '.livelink', '.description h2', overlayRight], {
+            autoAlpha: 1,
+            duration: 1.5,
+            ease: "power2.inOut"
+          }, "a")
+          .to(['.projecttitle', '.projectyear', '.projectshorttag'], {
+            opacity: 1,
+            y: 0,
+            duration: 1.4,
+            ease: "expo.out"
+          }, "a");
+
+        // SplitText sur le titre
+        setTimeout(() => {
+          const title = SplitText.create('.projecttitle', { type: 'chars', mask: 'chars' });
+          gsap.from(title.chars, { y: '100%', duration: 1.3, stagger: 0.03, ease: 'power2.out' });
+        }, 800);
+      }
+
+      function closeProject() {
+        gsap.timeline()
+          .to(['.closeBtn', '.livelink', overlayRight], {
+            autoAlpha: 0,
+            duration: 0.8,
+            ease: "power2.inOut"
+          })
+          .to(colordivs, {
+            y: "-100%",
+            duration: 1,
+            stagger: { each: 0.07, from: "edges" },
+            ease: "power2.inOut",
+            onComplete: () => {
+              overlay.classList.remove('open');
+              gsap.set(colordivs, { y: "100%" });
+            }
+          });
+      }
+
+      closeBtn.addEventListener('click', closeProject);
+
+      // Reveal scroll
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".project").forEach((card, i) => {
+        gsap.fromTo(card,
+          { opacity: 0, y: 80 },
+          { opacity: 1, y: 0, duration: 1, delay: i * 0.2,
+            scrollTrigger: { trigger: card, start: "top 85%" }
+          }
+        );
+      });
+    </script>
+
+  </body>
+</html>

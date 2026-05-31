@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "satoshi";
+  src: url("./Fonts/Satoshi-Regular.woff2");
+}
+
+h1,
+h3 {
+  font-family: "Staatliches", sans-serif;
+}
+h2,
+span {
+  font-family: "Stint Ultra Condensed", serif;
+  font-weight: 100;
+  text-transform: uppercase;
+}
+
+h4,li {
+  font-family: "satoshi";
+}
+
+.projectPreview {
+  --moveX: 100%;
+  clip-path: inset(0 0 0 var(--moveX));
+}
+
+/* Affiche uniquement la première copie du texte dans .links sur desktop
+   La deuxième copie reste présente (pour animations JS/GSAP) mais masquée */
+@media (min-width: 768px) {
+  .links { position: relative; }
+  .links > * { display: block; }
+  .links > *:first-child { position: relative; z-index: 2; opacity: 1; }
+  .links > *:nth-child(2) { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; }
+}
+
+/* Video hero and green veil for mon-entreprise page */
+.hero-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.green-veil {
+  background: rgba(34,197,94,0.34); /* green tint similar to Tailwind green-400 */
+  z-index: 1;
+}
+
+/* small improve for text readability */
+.green-veil > div { z-index: 2; }
+
+/* Buttons and interaction - match index style */
+.buttondiv { transition: transform 220ms ease, background-color 220ms ease; }
+.buttondiv:hover { transform: translateY(-4px); }
+.buttondiv.bg-dark { background-color: #242A23; }
+
+/* Hero text styling improvements */
+.hero-video + .green-veil { pointer-events: none; }
+.green-veil { display: flex; align-items: center; justify-content: center; padding: 0 1rem; }
+.green-veil h1 { text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms ease, transform 600ms ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+  .hero-video { min-height: 60vh; }
+  .green-veil h1 { font-size: 4.8rem; }
+}
+
+/* Smooth anchor scroll fallback spacing for fixed navbar */
+:root { --nav-offset: 6.5rem; }
+.scroll-offset { scroll-margin-top: var(--nav-offset); }
+
+/* Accessibility focus states */
+.buttondiv:focus { outline: 3px solid rgba(34,197,94,0.35); outline-offset: 2px; }

@@ -1,0 +1,846 @@
+<!doctype html>
+<!-- Portfolio de Rebecca Bosake - Version française -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      href="./public/Images/ours.png"
+      type="image/x-icon"
+    />
+    <!-- Polices Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Staatliches&family=Stint+Ultra+Condensed&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./src/style.css">
+    <title>Rebecca Portfolio</title>
+  </head>
+  <body>
+    <!-- Section principale du portfolio -->
+    <main>
+    <!-- Écran de chargement -->
+      <div
+        class="loader pointer-events-none h-screen w-full fixed top-0 left-0 z-[700]"
+      >
+        <div
+          class="namaste text-center absolute z-[5] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+        >
+          <h2 class="text-white text-[7.5vw] md:text-[3vw] leading-[1.3]">
+            Chargement
+          </h2>
+          <h3 class="text-white text-[5vw] md:text-[2vw] leading-[1]">
+            Bonjour
+          </h3>
+        </div>
+        <div
+          class="loadingtext opacity-0 text-center absolute z-[5] top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+        >
+          <h2
+            class="counter text-white text-[5.5vw] md:text-[2vw] leading-[1.2]"
+          >
+            0%
+          </h2>
+          <h3
+            class="text-white text-[6vw] md:text-[2.5vw] leading-[1.1] mt-[1.5vw] md:mt-[0.8vw]"
+          >
+            Designed<span> by Rebecca Bosake.</span>
+          </h3>
+          <div class="underline h-[0.8vw] md:h-[0.2vw] w-[0%] bg-white"></div>
+        </div>
+        <div class="overlay h-full w-full absolute top-0 left-0 z-[2] flex">
+          <div class="colordiv h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordiv h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordiv h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordiv h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordiv h-full w-[20%] bg-[#242A23]"></div>
+        </div>
+      </div>
+      <div
+        class="projects-overlay hidden h-screen w-full fixed pointer-event-none top-0 left-0 z-[400]"
+      >
+        <div
+          class="infoverview flex md:flex-row flex-col px-[2vw] md:px-[1.5vw] py-[4vw] md:py-[2vw] h-full w-full absolute top-0 left-0 z-[2]"
+        >
+          <div class="left-part h-[48%] md:h-full w-full md:w-[44%]">
+            <div
+              class="buttondiv w-fit closeBtn border border-white cursor-pointer px-[3vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]"
+            >
+              <div
+                class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden"
+              >
+                <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">
+                  Retour à l'accueil
+                </h2>
+                <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">
+                  Retour à l'accueil
+                </h2>
+              </div>
+            </div>
+            <div class="heading mt-[2.5vw] md:mt-[1.5vw]">
+              <h3
+                class="projecttitle text-[14vw] md:text-[7.6vw] leading-[1] text-white"
+              >
+                Astrarise
+              </h3>
+              <div class="subheading flex items-center gap-[3vw] md:gap-[2vw]">
+                <div class="year">
+                  <h2
+                    class="projectyear text-white text-[4vw] leading-[1.1] md:text-[2vw]"
+                  >
+                    2025
+                  </h2>
+                </div>
+                <div class="shortdescription">
+                  <h4
+                    class="projectshorttag text-white text-[3vw] leading-[1] md:text-[1.3vw]"
+                  >
+                    Et est admodum mirum videre plebem innumeram mentibus ardore quodam infuso cum dimicationum curulium eventu pendentem. haec similiaque memorabile nihil vel serium agi Romae permittunt. ergo redeundum ad textum
+                  </h4>
+                </div>
+              </div>
+              <div class="livelink mt-[3vw] md:mt-[1vw]">
+                <a target="_blank" href="">
+                  <div
+                    class="buttondiv w-fit border border-white cursor-pointer px-[3vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw] bg-[#242A23]"
+                  >
+                    <div class="links cursor-pointer h-[2rem] overflow-hidden">
+                      <h2
+                        class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                      >
+                        live link
+                      </h2>
+                      <h2
+                        class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                      >
+                        live link
+                      </h2>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="projectflip mt-[2.7vw] md:mt-[1.5vw] h-[55%] w-full">
+              <div class="project-img overflow-hidden h-full w-full"></div>
+            </div>
+          </div>
+          <div
+            class="right-part h-[52%] md:h-full flex items-end w-full md:w-[56%]"
+          >
+            <div class="right-part-wrapper px-[2vw]">
+              <div class="description">
+                <h2 class="text-white text-[5.5vw] md:text-[2.5vw]">
+                  description
+                </h2>
+                <h4
+                  class="text-[2.5vw] md:text-[1.2vw] mt-[1.3vw] text-white leading-[1.2]"
+                >
+                  Et est admodum mirum videre plebem innumeram mentibus ardore
+                  quodam infuso cum dimicationum curulium eventu pendentem. haec
+                  similiaque memorabile nihil vel serium agi Romae permittunt.
+                  ergo redeundum ad textum.
+                </h4>
+              </div>
+              <div
+                class="techstackandhighlights mt-[4vw] md:mt-[2vw] h-[25vh] md:h-[20vh] w-full flex md:flex-row flex-col"
+              >
+                <div
+                  class="techstack flex flex-row md:flex-col justify-between h-[50%] md:h-full w-full md:w-[35%]"
+                >
+                  <h2 class="text-white text-[4.5vw] md:text-[1.8vw]">
+                    tech Stack
+                  </h2>
+                  <div class="tech flex mt-[1.5vw] flex-col gap-[0.2vw]">
+                    <h4
+                      class="text-white text-[2.5vw] md:text-[0.8vw] leading-[1.1]"
+                    >
+                      HTML
+                    </h4>
+                    <h4
+                      class="text-white text-[2.5vw] md:text-[0.8vw] leading-[1.1]"
+                    >
+                      Tailwind CSS
+                    </h4>
+                    <h4
+                      class="text-white text-[2.5vw] md:text-[0.8vw] leading-[1.1]"
+                    >
+                      GSAP
+                    </h4>
+                    <h4
+                      class="text-white text-[2.5vw] md:text-[0.8vw] leading-[1.1]"
+                    >
+                      Three.js
+                    </h4>
+                  </div>
+                </div>
+                <div
+                  class="highlights flex flex-row md:flex-col justify-between h-[50%] md:h-full w-full w-[65%]"
+                >
+                  <h2 class="text-white text-[4.5vw] md:text-[1.8vw]">
+                    highlights
+                  </h2>
+                  <div
+                    class="tech flex mt-[1.5vw] flex-col gap-[1vw] md:gap-[0.4vw]"
+                  >
+                    <h4
+                      class="text-white text-[2.5vw] md:text-[1vw] leading-[1.1]"
+                    >
+                      Et est admodum mirum videre plebem innumeram mentibus ardore quodam infuso cum dimicationum curulium eventu pendentem. haec similiaque memorabile nihil vel serium agi Romae permittunt. ergo redeundum ad textum
+                    </h4>
+                    <h4
+                      class="text-white text-[2.5vw] md:text-[1vw] leading-[1.1]"
+                    >
+                      Et est admodum mirum videre plebem innumeram mentibus ardore quodam infuso cum dimicationum curulium eventu pendentem. haec similiaque memorabile nihil vel serium agi Romae permittunt. ergo redeundum ad textum
+                    </h4>
+                    <h4
+                      class="text-white text-[2.5vw] md:text-[1vw] leading-[1.1]"
+                    >
+                     Et est admodum mirum videre plebem innumeram mentibus ardore quodam infuso cum dimicationum curulium eventu pendentem. haec similiaque memorabile nihil vel serium agi Romae permittunt. ergo redeundum ad textum
+                    </h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="projectoverlay h-full w-full absolute top-0 left-0 flex">
+          <div class="colordivs h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordivs h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordivs h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordivs h-full w-[20%] bg-[#242A23]"></div>
+          <div class="colordivs h-full w-[20%] bg-[#242A23]"></div>
+        </div>
+      </div>
+      <!-- Barre de navigation -->
+      <nav
+        class="navbar px-[2vw] md:px-[1.5vw] h-[10vh] md:h-[16vh] w-full fixed z-[100] top-0 left-0 flex items-center justify-between"
+      >
+        <div class="name flex flex-col">
+          <div class="fullName">
+            <h3 class="text-[6vw] md:text-[2.3vw] leading-[1] text-white">
+              Rebecca Bosake
+            </h3>
+          </div>
+          <div class="year">
+            <h2 class="text-[4.2vw] md:text-[1.6vw] text-[#C5E0F1] leading-[1]">
+              Portfolio
+            </h2>
+          </div>
+        </div>
+        <div class="mobilenav md:hidden">
+         
+          <a
+            href="https://files.catbox.moe/yj0vv2.pdf"
+            download="Rebecca_Bosake_Resume.pdf"
+          >
+            <div
+              class="buttondiv border border-white cursor-pointer px-[4vw] py-[1.5vw] bg-[#242A23]"
+            >
+              <div class="links cursor-pointer h-[2rem] overflow-hidden">
+                <h2 class="text-white text-[4vw] leading-[1]">CV</h2>
+                <h2 class="text-white text-[4vw] leading-[1]">CV</h2>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div
+          class="navlinks hidden md:flex items-center w-[32%] justify-between"
+        >
+          <div
+            id="aboutlink"
+            class="links cursor-pointer h-[2.6rem] overflow-hidden"
+          >
+            <h3 class="text-white text-[1.3vw] leading-[1]">À propos</h3>
+            <h3 class="text-white text-[1.3vw] leading-[1]">À propos</h3>
+          </div>
+          <div
+            id="projectlink"
+            class="links cursor-pointer h-[2.6rem] overflow-hidden"
+          >
+            <h3 class="text-white text-[1.3vw] leading-[1]">Projets</h3>
+            <h3 class="text-white text-[1.3vw] leading-[1]">Projets</h3>
+          </div>
+          <div
+            id="recolink"
+            class="links cursor-pointer h-[2.6rem] overflow-hidden"
+          >
+            <h3 class="text-white text-[1.3vw] leading-[1]">Reconnaissance</h3>
+            <h3 class="text-white text-[1.3vw] leading-[1]">Reconnaissance</h3>
+          </div>
+          <div
+            id="contactlink"
+            class="links cursor-pointer h-[2.6rem] overflow-hidden"
+          >
+            <h3 class="text-white text-[1.3vw] leading-[1]">Contact</h3>
+            <h3 class="text-white text-[1.3vw] leading-[1]">Contact</h3>
+          </div>
+          <a href="./public/doc/Cv Technicien support .pdf.pdf" download="Rebecca_Bosake_Resume.pdf">
+            <div
+              class="buttondiv border border-white cursor-pointer px-[2vw] py-[0.65vw] bg-[#242A23]"
+            >
+              <div class="links cursor-pointer h-[2.6rem] overflow-hidden">
+                <h2 class="text-white text-[1.3vw] leading-[1]">CV</h2>
+                <h2 class="text-white text-[1.3vw] leading-[1]">CV</h2>
+              </div>
+            </div>
+          </a>
+        </div>
+      </nav>
+      <!-- Conteneur de défilement fluide -->
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          <!-- Application principale -->
+          <div id="app " class="bg-[#242A23]">
+          <!-- Page d'accueil -->
+            <div class="page1 h-[200vh] w-full relative">
+              <div class="image-div h-screen overflow-hidden w-full">
+                <img
+                  data-speed="0.91"
+                  class="scaleImage h-screen w-full scale-[1.16] object-cover"
+                  data-src="https://files.catbox.moe/3zinlo.png"
+                  alt=""
+                />
+              </div>
+              <div
+                class="upperdiv px-[2vw] md:px-[1.5vw] h-full w-full absolute top-0 left-0"
+              >
+                <div
+                  class="landing-div py-[1.5vw] flex items-end h-screen w-full"
+                >
+                  <div
+                    class="bottomtext w-full pb-[6vw] md:pb-[0vw] flex md:flex-row flex-col items-stretch justify-between"
+                  >
+                    <div
+                      class="maintext mb-[2.1vw] md:mb-[0vw] overflow-hidden"
+                    >
+                      <h1
+                        class="md:text-[7vw] text-[13vw] leading-[0.9] text-white"
+                      >
+                        Etudiante IT<span>-Option A</span> <br />
+                        Systèmes & Réseaux
+                      </h1>
+                    </div>
+                    <div
+                      class="subtext w-[90%] md:w-[32%] flex flex-col justify-between"
+                    >
+                      <div class="uppertext">
+                        <h4
+                          class="text-white text-[3.5vw] md:text-[1.17vw] leading-[1.05]"
+                        >
+                          Une étudiante en IT qui construit son expertise en cybersécurité.
+                          Je ne me contente pas d’utiliser la technologie, je cherche à la comprendre, la sécuriser et la maîtriser.
+                          Pour moi, l’informatique ne se limite pas au code ou aux systèmes,
+                          c’est protéger, structurer et faire évoluer ce qui compte.
+                        </h4>
+                        <h3
+                          class="alagtext text-white text-[6vw] md:text-[2.5vw] leading-[1.1] mt-[2.5vw] md:mt-[0.8vw]"
+                        >
+                           <span></span>
+                        </h3>
+                      </div>
+                      <div
+                        class="buttons flex mt-[2.5vw] md:mt-[0vw] gap-[3vw] md:gap-[1.5vw]"
+                      >
+                        <a
+                          href="mailto:rebecca.bosake@ynov.com?subject=Let's%20Create%20Something%20Together"
+                          class="buttondiv border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]"
+                        >
+                          <div
+                            class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden"
+                          >
+                            <h2
+                              class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                            >
+                              Collaborons
+                            </h2>
+                            <h2
+                              class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                            >
+                              Collaborons
+                            </h2>
+                          </div>
+                        </a>
+                        <a
+                          href="mailto:rebecca.bosake@ynov.com?subject=We%27d%20Love%20to%20Hire%20You"
+                          class="buttondiv border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw] bg-[#242A23]"
+                        >
+                          <div
+                            class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden"
+                          >
+                            <h2
+                              class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                            >
+                              Embauchez-moi
+                            </h2>
+                            <h2
+                              class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                            >
+                              Embauchez-moi
+                            </h2>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Section À propos -->
+                <div
+                  id="about"
+                  class="about py-[1.5vw] h-screen flex flex-col justify-end w-full"
+                >
+                  <div class="uppertext">
+                    <h3
+                      class="text-[10vw] md:text-[5.7vw] leading-[1.2] text-white"
+                    >
+                      À propos <span>de moi</span>
+                    </h3>
+                  </div>
+                  <div
+                    class="mainAbout h-[85vh] md:h-[70vh] w-full flex md:flex-row flex-col justify-between"
+                  >
+                    <div
+                      class="aboutimg overflow-hidden h-[40%] md:h-full w-full md:w-[65%]"
+                    >
+                      <img
+                        data-speed="0.8"
+                        class="h-full scale-[1.1] w-full object-cover"
+                        data-src="https://files.catbox.moe/cme00a.jpg"
+                        alt=""
+                      />
+                    </div>
+                    <div
+                      class="abouttext py-[4.2vw] md:py-[0vw] md:h-full h-[60%] w-full md:w-[32%] flex flex-col justify-between"
+                    >
+                      <div
+                        class="normalIntro flex flex-col gap-[2.5vw] md:gap-[1vw]"
+                      >
+                        <h4
+                          class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw]"
+                        >
+                          Je m’appelle Rebecca Bosake, étudiante en BTS SIO (Services Informatiques aux Organisations), actuellement en alternance chez Bouygues Construction IT. Passionnée par le numérique et les enjeux de cybersécurité, je développe progressivement des compétences techniques solides tout en consolidant mon expérience en environnement professionnel.
+                        </h4>
+                        
+                        <h4
+                          class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw]"
+                        >
+                          Curieuse, rigoureuse et persévérante, j’accorde une grande importance à la compréhension des systèmes, à la résolution de problèmes et à la sécurisation des environnements informatiques. Mon objectif est d’évoluer dans le domaine de la cybersécurité, en construisant un parcours cohérent mêlant expérience terrain, spécialisation technique et certifications.
+                        </h4>
+                        
+                      </div>
+                      <div class="funfact">
+                        <h2 class="text-white text-[7vw] md:text-[2vw]">
+                          Phrase d'accroche
+                        </h2>
+                        <h4
+                          class="text-white leading-[1.22] text-[3.5vw] md:text-[1.23vw]"
+                        >
+                        Keep Go on !
+                        </h4>
+                      </div>
+                      <div class="school-company-buttons mt-[3vw] md:mt-[2vw] flex gap-[2vw] md:gap-[1.5vw]">
+                        <a href="./mon-ecole.html" class="buttondiv flex-1 border border-white cursor-pointer px-[2vw] py-[1.5vw] md:py-[0.65vw]">
+                          <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                            <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Mon École</h2>
+                            <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Mon École</h2>
+                          </div>
+                        </a>
+                        <a href="./mon-entreprise.html" class="buttondiv flex-1 border border-white cursor-pointer px-[2vw] py-[1.5vw] md:py-[0.65vw] bg-[#242A23]">
+                          <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                            <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Mon Entreprise</h2>
+                            <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Mon Entreprise</h2>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Section  Images Projets -->
+            <div
+              id="projects"
+              class="page2 projects relative h-[70vh] md:h-screen w-full"
+            >
+              <div class="image-div h-screen overflow-hidden w-full">
+            
+                <img
+                  data-speed="0.5"
+                  class="h-screen w-full scale-[1] object-cover"
+                  data-src="https://files.catbox.moe/cme00a.jpg"
+                  alt=""
+                />
+              </div>
+
+             <div class="projectPreview absolute right-[1.5vw] top-[38%] translate-y-[-50%] h-[35%] md:h-[50%] w-full md:w-[44%] bg-blue-400">
+  <div class="project-img h-full w-full"><img class="h-full scale-[1.2] w-full object-cover" data-src="https://files.catbox.moe/6r2zvm.png" alt="" /></div>
+</div>
+<div class="projectPreview absolute right-[1.5vw] top-[38%] translate-y-[-50%] h-[35%] md:h-[50%] w-full md:w-[44%] bg-blue-200">
+  <div class="project-img h-full w-full"><img class="h-full scale-[1.2] w-full object-cover" data-src="https://files.catbox.moe/o0r18u.png" alt="" /></div>
+</div>
+<div class="projectPreview absolute right-[1.5vw] top-[38%] translate-y-[-50%] h-[35%] md:h-[50%] w-full md:w-[44%] bg-blue-300">
+  <div class="project-img h-full w-full"><img class="h-full scale-[1.2] w-full object-cover" data-src="https://files.catbox.moe/51lo8l.webp" alt="" /></div>
+</div>
+<div class="projectPreview absolute right-[1.5vw] top-[38%] translate-y-[-50%] h-[35%] md:h-[50%] w-full md:w-[44%] bg-green-700">
+  <div class="project-img h-full w-full"><img class="h-full scale-[1.2] w-full object-cover" data-src="https://files.catbox.moe/0lh9se.png" alt="" /></div>
+</div>
+<div class="projectPreview absolute right-[1.5vw] top-[38%] translate-y-[-50%] h-[35%] md:h-[50%] w-full md:w-[44%] bg-purple-700">
+  <div class="project-img h-full w-full"><img class="h-full scale-[1.2] w-full object-cover" data-src="https://files.catbox.moe/ubivyg.jpg" alt="" /></div>
+</div>
+              <div
+                class="upperdiv px-[2vw] md:px-[1.5vw] py-[1.5vw] flex flex-col justify-end h-full w-full absolute top-0 left-0"
+              >
+                <div class="heading">
+                  <h3
+                    class="text-white pb-[4vw] md:pb-[0vw] leading-[1.05] text-[10vw] md:text-[6vw]"
+                  >
+                    Projets <span>sélectionnés</span>
+                  </h3>
+                </div>
+                <div
+                  class="mainprojectsdiv h-[30vh] md:h-[20vh] flex md:flex-row flex-col items-start md:items-center justify-between w-full"
+                >
+                  <div class="lefttext h-[40%] w-full md:w-[32%]">
+                    <h4
+                      class="text-white text-[4vw] md:text-[1.23vw] leading-[1.25]"
+                    >
+                     Mes Projets U5
+                    </h4>
+                  </div>
+                  <div
+                    class="projects flex h-[60%] md:h-full w-full md:w-[55%] items-center justify-start md:justify-end gap-[2.5vw] md:gap-[0.5vw]"
+                  >
+                   <div class="projectBox cursor-pointer box1 h-[70%] w-[22%] md:w-[20%] bg-blue-400 relative overflow-hidden">
+  <div class="project-img h-full w-full"><img class="h-full w-full object-cover" data-src="https://files.catbox.moe/6r2zvm.png" alt="" /></div>
+  <div class="project-title absolute inset-0 flex items-end">
+    <div class="w-full bg-black/40 text-white py-[0.6vw] px-[1vw] text-[2.5vw] md:text-[0.9vw]"><h3 class="leading-[1]">Linux<br>Complet</h3></div>
+  </div>
+</div>
+<div class="projectBox cursor-pointer box2 h-[70%] w-[22%] md:w-[20%] bg-blue-200 relative overflow-hidden">
+  <div class="project-img h-full w-full"><img class="h-full w-full object-cover" data-src="https://files.catbox.moe/o0r18u.png" alt="" /></div>
+  <div class="project-title absolute inset-0 flex items-end">
+    <div class="w-full bg-black/40 text-white py-[0.6vw] px-[1vw] text-[2.5vw] md:text-[0.9vw]"><h3 class="leading-[1]">Configuration<br>DNS &amp; Apache2</h3></div>
+  </div>
+</div>
+<div class="projectBox cursor-pointer box3 h-[70%] w-[22%] md:w-[20%] bg-blue-300 relative overflow-hidden">
+  <div class="project-img h-full w-full"><img class="h-full w-full object-cover" data-src="https://files.catbox.moe/51lo8l.webp" alt="" /></div>
+  <div class="project-title absolute inset-0 flex items-end">
+    <div class="w-full bg-black/40 text-white py-[0.6vw] px-[1vw] text-[2.5vw] md:text-[0.9vw]"><h3 class="leading-[1]">Architecture<br>Load Balancer</h3></div>
+  </div>
+</div>
+<div class="projectBox cursor-pointer box4 h-[70%] w-[22%] md:w-[20%] bg-green-700 relative overflow-hidden">
+  <div class="project-img h-full w-full"><img class="h-full w-full object-cover" data-src="https://files.catbox.moe/0lh9se.png" alt="" /></div>
+  <div class="project-title absolute inset-0 flex items-end">
+    <div class="w-full bg-black/40 text-white py-[0.6vw] px-[1vw] text-[2.5vw] md:text-[0.9vw]"><h3 class="leading-[1]">Gestion<br>GLPI</h3></div>
+  </div>
+</div>
+<div class="projectBox cursor-pointer box5 h-[70%] w-[22%] md:w-[20%] bg-purple-700 relative overflow-hidden">
+  <div class="project-img h-full w-full"><img class="h-full w-full object-cover" data-src="https://files.catbox.moe/ubivyg.jpg" alt="" /></div>
+  <div class="project-title absolute inset-0 flex items-end">
+    <div class="w-full bg-black/40 text-white py-[0.6vw] px-[1vw] text-[2.5vw] md:text-[0.9vw]"><h3 class="leading-[1]">Active<br>Directory</h3></div>
+  </div>
+</div>
+
+                  </div>
+                </div>
+                <div class="other-projects-button mt-[2vw] md:mt-[1.5vw] flex">
+                  <a href="./autres-projets.html" class="buttondiv border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]">
+                    <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                      <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Autres projets</h2>
+                      <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Autres projets</h2>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div id="cover" class="page3 relative h-[80vh] md:h-screen w-full">
+              <div class="image-div h-screen overflow-hidden w-full">
+                <img
+                  data-speed="0.6"
+                  class="h-screen w-full scale-[1] object-cover"
+                  data-src="https://files.catbox.moe/cme00a.jpg"
+                  alt=""
+                />
+              </div>
+              <div
+                class="upperdiv px-[2vw] md:px-[1.5vw] py-[1.5vw] flex items-center justify-center h-full w-full absolute z-[20] top-0 left-0"
+              >
+                <div class="heading">
+                  <h3
+                    class="text-white text-center leading-[1.05] text-[10vw] md:text-[6vw]"
+                  >
+                    Réalisations <span> et Reconnaissance</span>
+                  </h3>
+                </div>
+              </div>
+              <a
+                href="https://astrarise.vercel.app/"
+                target="_blank"
+                class="cursor-pointer absolute top-[17%] md:top-[23%] left-[10%] md:left-[15%] w-[30vw] md:w-[15vw] h-[44vw] md:h-[22vw] movable hover:opacity-80 transition-opacity"
+                data-speed="0.86"
+              >
+                <div class="upperImage h-[90%] w-full">
+                  <img
+                    class="h-full w-full object-cover"
+                    data-src="https://files.catbox.moe/cz48td.png"
+                    alt="AstraRise"
+                  />
+                </div>
+                <div
+                  class="lowertext h-[10%] w-full flex items-center justify-center text-center bg-black/40"
+                >
+                  <h3 class="text-white text-[3.5vw] md:text-[1.7vw]">
+                    NUM&BOOST
+                  </h3>
+                </div>
+              </a>
+              <a
+                href="https://motion-steps.vercel.app/"
+                target="_blank"
+                class="cursor-pointer absolute z-[25] top-[60%] md:top-[40%] right-[10%] md:right-[15%] w-[24vw] md:w-[14vw] h-[36vw] md:h-[20vw] movable hover:opacity-80 transition-opacity"
+                data-speed="0.89"
+              >
+                <div class="upperImage h-[90%] w-full">
+                  <img
+                    class="h-full w-full object-cover"
+                    data-src="https://files.catbox.moe/jo0b5i.png"
+                    alt="Motion Step"
+                  />
+                </div>
+                <div
+                  class="lowertext h-[10%] w-full flex items-center justify-center text-center bg-black/40"
+                >
+                  <h3 class="text-white text-[2.7vw] md:text-[1.6vw]">
+                   Stage Dev Web
+                  </h3>
+                </div>
+              </a>
+              <a
+                href="https://the-last-ride-delta.vercel.app/"
+                target="_blank"
+                class="cursor-pointer absolute top-[8%] right-[10%] md:right-[35%] w-[35vw] md:w-[18vw] h-[27vw] md:h-[14vw] movable hover:opacity-80 transition-opacity"
+                data-speed="0.95"
+              >
+                <div class="upperImage bg-blue-600 h-[90%] w-full">
+                  <img
+                    class="h-full opacity-[0.93] w-full object-cover"
+                    data-src="https://files.catbox.moe/4bswve.png"
+                    alt="Last Ring"
+                  />
+                </div>
+                <div
+                  class="lowertext h-[10%] w-full flex items-center justify-center text-center bg-black/40"
+                >
+                  <h3 class="text-white text-[2.8vw] md:text-[1.4vw]">
+                    Technicienne Dell
+                  </h3>
+                </div>
+              </a>
+              <div
+                data-speed="0.93"
+                class="absolute top-[70%] md:top-[60%] left-[12%] md:left-[35%] w-[36vw] md:w-[17vw] h-[29vw] md:h-[13vw] movable"
+              >
+                <div class="upperImage bg-blue-600 h-[90%] w-full">
+                  <img
+                    class="h-full opacity-[0.93] w-full object-cover"
+                    data-src="https://files.catbox.moe/3t5iii.png"
+                    alt=""
+                  />
+                </div>
+                <div
+                  class="lowertext h-[10%] w-full flex items-center justify-center text-center"
+                >
+                  <h3 class="text-white text-[2.7vw] md:text-[1.2vw]">
+                    Baccalauréat Scientifique
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div
+              id="contact"
+              class="page4 relative h-[80vh] md:h-screen w-full"
+            >
+              <div class="image-div h-screen overflow-hidden w-full">
+                <img
+                  data-speed="0.99"
+                  class="h-screen w-full scale-[1] object-cover"
+                  data-src="https://files.catbox.moe/1dotnp.png"
+                  alt=""
+                />
+              </div>
+              <div
+                class="overview px-[2vw] md:px-[1.5vw] py-[1.5vw] h-[80vh] md:h-screen w-full absolute top-0 left-0"
+              >
+                <div
+                  class="contactupper h-[85%] md:h-[60%] w-full flex flex-col justify-between"
+                >
+                  <div
+                    class="getintouch h-[20%] md:h-[60%] w-full flex items-center"
+                  >
+                    <h3 class="text-[10vw] md:text-[6.5vw] text-white">
+                      Entrer en <span>contact</span>
+                    </h3>
+                  </div>
+                  <div
+                    class="socials h-[80%] md:h-[40%] w-full flex md:flex-row flex-col items-start md:items-center justify-between"
+                  >
+                    <div
+                      class="first flex flex-col justify-between py-[2.5vw] md:py-[0vw] w-full md:w-[30%] h-[32%] md:h-full"
+                    >
+                      <h4
+                        class="text-white text-[3.8vw] md:text-[1.2vw] leading-[1.18]"
+                      >
+                       Je suis toujours ouverte à collaborer avec d’autres passionnés, à apprendre de leurs expériences et à partager des idées autour de projets créatifs. Travailler en équipe et échanger sur de nouvelles approches me motive particulièrement.
+                      </h4>
+                      <a
+                        href="mailto:rebecca.bosake@ynov.com?subject=Let's%20Create%20Something%20Together"
+                        class="buttondiv w-fit border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]"
+                      >
+                        <div
+                          class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden"
+                        >
+                          <h2
+                            class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                          >
+                            Collaborons
+                          </h2>
+                          <h2
+                            class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                          >
+                            Collaborons
+                          </h2>
+                        </div>
+                      </a>
+                    </div>
+                    <div
+                      class="second flex flex-col justify-between py-[2.5vw] md:py-[0vw] w-full md:w-[30%] h-[32%] md:h-full"
+                    >
+                      <h4
+                        class="text-white text-[3.8vw] md:text-[1.2vw] leading-[1.18]"
+                      >
+                      Je suis motivée à relever de nouveaux défis et à mettre mes compétences au service de projets stimulants. Si vous recherchez quelqu’un de passionné, curieux et engagé, je serais ravie de rejoindre votre équipe.
+                      </h4>
+                      <a
+                        href="mailto:rebecca.bosake@ynov.com?subject=We%27d%20Love%20to%20Hire%20You"
+                        class="buttondiv w-fit border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw] bg-[#242A23]"
+                      >
+                        <div
+                          class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden"
+                        >
+                          <h2
+                            class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                          >
+                            Embauchez-moi
+                          </h2>
+                          <h2
+                            class="text-white text-[4vw] md:text-[1.3vw] leading-[1]"
+                          >
+                            Embauchez-moi
+                          </h2>
+                        </div>
+                      </a>
+                    </div>
+                    <div
+                      class="third flex flex-col justify-between py-[2.5vw] md:py-[0vw] w-full md:w-[30%] h-[32%] md:h-full"
+                    >
+                      <h4
+                        class="text-white text-[3.8vw] md:text-[1.2vw] leading-[1.18]"
+                      >
+                        Vous pouvez me contacter via mes réseaux sociaux ci-dessous ou m'envoyer un message. Je serais heureuse de me connecter, collaborer ou simplement discuter de nouvelles idées.
+                      </h4>
+                      <div
+                        class="socialslink pb-[1vw] flex items-center gap-[2vw]"
+                      >
+                        <a
+                          target="_blank"
+                          href="https://www.linkedin.com/in/rebecca-zuena-bosake-4a9a8a358?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+                          class="links cursor-pointer h-[2.2rem] md:h-[2.6rem] overflow-hidden"
+                        >
+                          <h3
+                            class="text-white text-[4.5vw] md:text-[1.5vw] leading-[1]"
+                          >
+                            LinkedIn
+                          </h3>
+                          <h3
+                            class="text-white text-[4.5vw] md:text-[1.5vw] leading-[1]"
+                          >
+                            LinkedIn
+                          </h3>
+                        </a>
+                        <a
+                          target="_blank"
+                          href="https://github.com/BZuena27"
+                          class="links cursor-pointer h-[2.2rem] md:h-[2.6rem] overflow-hidden"
+                        >
+                          <h3
+                            class="text-white text-[4.5vw] md:text-[1.5vw] leading-[1]"
+                          >
+                            GitHub
+                          </h3>
+                          <h3
+                            class="text-white text-[4.5vw] md:text-[1.5vw] leading-[1]"
+                          >
+                            GitHub
+                          </h3>
+                        </a>
+                        <a
+                          target="_blank"
+                          href="https://discord.gg/ChXqBKQt3r"
+                          class="links cursor-pointer h-[2.2rem] md:h-[2.6rem] overflow-hidden"
+                        >
+                          <h3
+                            class="text-white text-[4.5vw] md:text-[1.5vw] leading-[1]"
+                          >
+                            Discord
+                          </h3>
+                          <h3
+                            class="text-white text-[4.5vw] md:text-[1.5vw] leading-[1]"
+                          >
+                            Discord
+                          </h3>
+                        </a>
+                          
+                          </h3>
+                        
+                          </h3>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="contactlower relative flex items-end justify-center text-center h-[15%] md:h-[40%] w-full"
+                >
+                  <div
+                    class="love bg-[#242A23] border md:w-fit w-[65%] border-white absolute top-[90%] md:top-[100%] translate-y-[-50%] px-[1.8vw] py-[1vw] left-[50%] translate-x-[-50%]"
+                  >
+                    <h4
+                      class="text-white text-[3vw] md:text-[1.1vw] leading-[1.3] md:leading-[1]"
+                    >
+                      Merci d'avoir visité mon portfolio. 
+                    </h4>
+                  </div>
+                  <h3 class="text-white leading-[0.5] text-[5vw]">
+                    Rebecca <span>Bosake</span>
+                  </h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- GSAP Libraries CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+    <script src="./src/main.js"></script>
+  </body>
+</html>

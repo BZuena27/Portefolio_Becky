@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Stint+Ultra+Condensed&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Mon École — Rebecca Bosake</title>
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+      /* ---- FONTS identiques à l'index ---- */
+      h1, h3 { font-family: "Staatliches", sans-serif; }
+      h2, span { font-family: "Stint Ultra Condensed", serif; font-weight: 100; text-transform: uppercase; }
+      h4, li { font-family: sans-serif; }
+
+      /* ---- FOND IMAGE UNIFORME ---- */
+      body {
+        background-image: url('https://files.catbox.moe/drjxhx.png');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        overflow-x: hidden;
+      }
+      #smooth-wrapper, #smooth-content { background: transparent; }
+      .page1, .page2, .page3 { background: transparent; }
+
+      /* ---- NAVBAR ---- */
+      .navbar { background: transparent; }
+
+      /* ---- BOUTONS hover identiques à l'index ---- */
+      .buttondiv { transition: transform 220ms ease, background-color 220ms ease; }
+      .links { position: relative; }
+      .links > * { display: block; }
+      @media (min-width: 768px) {
+        .links > *:first-child { position: relative; z-index: 2; opacity: 1; }
+        .links > *:nth-child(2) { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; }
+      }
+
+      /* ---- CARDS modules ---- */
+      .module-card {
+        border-left: 2px solid rgba(255,255,255,0.15);
+        padding: 1.5rem 1.8rem;
+        background: rgba(255,255,255,0.03);
+        transition: border-color 0.3s;
+      }
+      .module-card:hover { border-color: rgba(255,255,255,0.45); }
+      .module-card ul { list-style: none; padding: 0; }
+      .module-card li { padding-left: 1.2rem; position: relative; margin-bottom: 0.4rem; }
+      .module-card li::before { content: '▹'; position: absolute; left: 0; color: rgba(255,255,255,0.4); }
+
+      /* ---- TIMELINE ---- */
+      .tl-item {
+        display: flex;
+        gap: 2rem;
+        padding: 1.8rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(255,255,255,0.08);
+        transition: border-color 0.3s, transform 0.3s;
+      }
+      .tl-item:hover { border-color: rgba(255,255,255,0.25); transform: translateX(6px); }
+
+      /* ---- REVEAL SCROLL ---- */
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+      .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+      /* ---- PARALLAX image (géré par GSAP ScrollSmoother via data-speed) ---- */
+      .image-div { overflow: hidden; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ======== NAVBAR identique à l'index ======== -->
+    <nav class="navbar px-[2vw] md:px-[1.5vw] h-[10vh] md:h-[16vh] w-full fixed z-[100] top-0 left-0 flex items-center justify-between">
+      <div class="name flex flex-col">
+        <div class="fullName">
+          <h3 class="text-[6vw] md:text-[2.3vw] leading-[1] text-white">Rebecca Bosake</h3>
+        </div>
+        <div class="year">
+          <h2 class="text-[4.2vw] md:text-[1.6vw] text-[#C5E0F1] leading-[1]">Mon École</h2>
+        </div>
+      </div>
+      <div class="navlinks hidden md:flex items-center gap-[2.5vw]">
+        <div class="links cursor-pointer h-[2.6rem] overflow-hidden" data-scroll-to="#hero">
+          <h3 class="text-white text-[1.3vw] leading-[1]">Accueil</h3>
+          <h3 class="text-white text-[1.3vw] leading-[1]">Accueil</h3>
+        </div>
+        <div class="links cursor-pointer h-[2.6rem] overflow-hidden" data-scroll-to="#campus">
+          <h3 class="text-white text-[1.3vw] leading-[1]">Campus</h3>
+          <h3 class="text-white text-[1.3vw] leading-[1]">Campus</h3>
+        </div>
+        <div class="links cursor-pointer h-[2.6rem] overflow-hidden" data-scroll-to="#competences">
+          <h3 class="text-white text-[1.3vw] leading-[1]">Compétences</h3>
+          <h3 class="text-white text-[1.3vw] leading-[1]">Compétences</h3>
+        </div>
+        <a href="./index.html" class="buttondiv border border-white cursor-pointer px-[2vw] py-[0.65vw] bg-black/40">
+          <div class="links cursor-pointer h-[2.6rem] overflow-hidden">
+            <h2 class="text-white text-[1.3vw] leading-[1]">Portfolio</h2>
+            <h2 class="text-white text-[1.3vw] leading-[1]">Portfolio</h2>
+          </div>
+        </a>
+      </div>
+      <div class="mobilenav md:hidden">
+        <a href="./index.html" class="buttondiv border border-white cursor-pointer px-[4vw] py-[1.5vw] bg-black/40 block">
+          <div class="links cursor-pointer h-[2rem] overflow-hidden">
+            <h2 class="text-white text-[4vw] leading-[1]">← Retour</h2>
+            <h2 class="text-white text-[4vw] leading-[1]">← Retour</h2>
+          </div>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ======== SMOOTH WRAPPER (requis par ScrollSmoother) ======== -->
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+
+        <!-- ===== PAGE 1 — HERO + FORMATION (même structure que l'index) ===== -->
+        <div id="hero" class="page1 h-[200vh] w-full relative">
+
+          <!-- Image de fond avec parallax data-speed comme l'index -->
+          <div class="image-div h-screen w-full">
+            <img
+              data-speed="0.91"
+              class="scaleImage h-screen w-full scale-[1.16] object-cover"
+              data-src="https://files.catbox.moe/986qnn.png"
+              alt=""
+            />
+          </div>
+
+          <div class="upperdiv px-[2vw] md:px-[1.5vw] h-full w-full absolute top-0 left-0">
+
+            <!-- LANDING : titre principal (identique à l'index) -->
+            <div class="landing-div py-[1.5vw] flex items-end h-screen w-full">
+              <div class="bottomtext w-full pb-[6vw] md:pb-[0vw] flex md:flex-row flex-col items-stretch justify-between">
+                <div class="maintext mb-[2.1vw] md:mb-[0vw] overflow-hidden">
+                  <h1 class="md:text-[7vw] text-[13vw] leading-[0.9] text-white">
+                    Mon École<br /><span>YNOV Campus</span>
+                  </h1>
+                </div>
+                <div class="subtext w-[90%] md:w-[32%] flex flex-col justify-between">
+                  <div class="uppertext">
+                    <h4 class="text-white text-[3.5vw] md:text-[1.17vw] leading-[1.05]">
+                      YNOV Campus Val d'Europe — là où j'ai posé les bases de mon expertise en systèmes, réseaux et cybersécurité. Une pédagogie orientée pratique, des projets concrets, et une alternance qui donne du sens à chaque apprentissage.
+                    </h4>
+                  </div>
+                  <div class="buttons flex mt-[2.5vw] md:mt-[0vw] gap-[3vw] md:gap-[1.5vw]">
+                    <div class="buttondiv border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]" data-scroll-to="#formation">
+                      <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                        <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Ma formation</h2>
+                        <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Ma formation</h2>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FORMATION : même layout "À propos" de l'index -->
+            <div id="formation" class="about py-[1.5vw] h-screen flex flex-col justify-end w-full">
+              <div class="uppertext overflow-hidden">
+                <h3 class="text-[10vw] md:text-[5.7vw] leading-[1.2] text-white formation-title">
+                  BTS SIO <span>Option SISR</span>
+                </h3>
+              </div>
+              <div class="mainAbout h-[85vh] md:h-[70vh] w-full flex md:flex-row flex-col justify-between">
+                <!-- Grand cadre image gauche -->
+                <div class="aboutimg overflow-hidden h-[40%] md:h-full w-full md:w-[65%]">
+                  <img
+                    data-speed="0.8"
+                    class="h-full scale-[1.1] w-full object-cover"
+                    data-src="https://files.catbox.moe/r3lmi7.png"
+                    alt="YNOV Campus"
+                  />
+                </div>
+                <!-- Texte droit identique à l'index -->
+                <div class="abouttext py-[4.2vw] md:py-[0vw] md:h-full h-[60%] w-full md:w-[32%] flex flex-col justify-between">
+                  <div class="normalIntro flex flex-col gap-[2.5vw] md:gap-[1vw]">
+                    <h4 class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw] reveal">
+                      Entrée en <strong>BTS SIO option SISR</strong> à YNOV Campus Val d'Europe en alternance. Une formation qui plonge directement dans les réalités du terrain : administration système, réseaux, sécurité, infrastructure.
+                    </h4>
+                    <h4 class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw] reveal">
+                      Bien que le domaine soit encore nouveau pour moi, j'ai rapidement compris que c'était <strong>ma voie</strong>. Chaque module, chaque TP me confirme que je veux aller plus loin en cybersécurité.
+                    </h4>
+                    <h4 class="text-white leading-[1.25] text-[3.5vw] md:text-[1.23vw] reveal">
+                      En alternance chez <strong>Bouygues Construction IT</strong>, j'applique au quotidien ce que j'apprends — ce qui donne un sens concret à chaque notion étudiée.
+                    </h4>
+                  </div>
+                  <div class="funfact reveal">
+                    <h2 class="text-white text-[7vw] md:text-[2vw]">Mon objectif</h2>
+                    <h4 class="text-white leading-[1.22] text-[3.5vw] md:text-[1.23vw]">
+                      Bachelor Cybersécurité → Expert Sécurité.<br/>Le BTS est la fondation, pas la destination.
+                    </h4>
+                  </div>
+                  <div class="school-company-buttons mt-[3vw] md:mt-[2vw] flex gap-[2vw] md:gap-[1.5vw] reveal">
+                    <div class="buttondiv flex-1 border border-white cursor-pointer px-[2vw] py-[1.5vw] md:py-[0.65vw]" data-scroll-to="#campus">
+                      <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Le Campus</h2>
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Le Campus</h2>
+                      </div>
+                    </div>
+                    <div class="buttondiv flex-1 border border-white cursor-pointer px-[2vw] py-[1.5vw] md:py-[0.65vw] bg-black/40" data-scroll-to="#competences">
+                      <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Compétences</h2>
+                        <h2 class="text-white text-[3.5vw] md:text-[1.1vw] leading-[1]">Compétences</h2>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== PAGE 2 — CAMPUS + TIMELINE ===== -->
+        <div id="campus" class="page2 relative w-full" >
+          <div class="px-[2vw] md:px-[1.5vw] py-[18vh] md:py-[20vh]">
+
+            <div class="heading mb-[4vw] md:mb-[2vw] overflow-hidden">
+              <h3 class="text-white leading-[1.05] text-[10vw] md:text-[6vw] reveal">
+                YNOV <span>Val d'Europe</span>
+              </h3>
+            </div>
+
+            <!-- 4 infos campus -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-[2vw] md:gap-[1.5vw] mb-[6vw] md:mb-[4vw]">
+              <div class="module-card reveal">
+                <h2 class="text-white text-[4vw] md:text-[1.6vw] mb-[1vw]">📍 Localisation</h2>
+                <h4 class="text-white text-[2.8vw] md:text-[1vw] leading-[1.5]">Val d'Europe, Marne-la-Vallée. À deux pas de Paris, au cœur d'un bassin d'emploi IT dynamique.</h4>
+              </div>
+              <div class="module-card reveal" style="transition-delay:0.1s">
+                <h2 class="text-white text-[4vw] md:text-[1.6vw] mb-[1vw]">🏫 Pédagogie</h2>
+                <h4 class="text-white text-[2.8vw] md:text-[1vw] leading-[1.5]">Approche par projets, labs pratiques, intervenants professionnels. On apprend en faisant.</h4>
+              </div>
+              <div class="module-card reveal" style="transition-delay:0.2s">
+                <h2 class="text-white text-[4vw] md:text-[1.6vw] mb-[1vw]">🔬 Labs & Outils</h2>
+                <h4 class="text-white text-[2.8vw] md:text-[1vw] leading-[1.5]">VMs, Linux & Windows Server, environnements réseau, outils professionnels du marché IT.</h4>
+              </div>
+              <div class="module-card reveal" style="transition-delay:0.3s">
+                <h2 class="text-white text-[4vw] md:text-[1.6vw] mb-[1vw]">🤝 Alternance</h2>
+                <h4 class="text-white text-[2.8vw] md:text-[1vw] leading-[1.5]">1 semaine école / 1 semaine entreprise. Application immédiate chez Bouygues Construction IT.</h4>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div>
+              <h3 class="text-white leading-[1.05] text-[8vw] md:text-[4vw] mb-[3vw] md:mb-[2vw] reveal">Mon <span>Parcours</span></h3>
+              <div class="tl-item reveal-left">
+                <div class="min-w-[55px]"><h2 class="text-white text-[6vw] md:text-[2.5vw]">2025</h2></div>
+                <div>
+                  <h3 class="text-white text-[4.5vw] md:text-[1.8vw] mb-[0.5vw]">Entrée en BTS SIO SISR — YNOV Val d'Europe</h3>
+                  <h4 class="text-white text-[3.2vw] md:text-[1.1vw] leading-[1.4]">Début de l'alternance chez Bouygues Construction IT. Premiers pas dans l'administration Linux et la gestion réseau. Un monde nouveau, une motivation immense.</h4>
+                </div>
+              </div>
+              <div class="tl-item reveal-left" style="transition-delay:0.15s">
+                <div class="min-w-[55px]"><h2 class="text-white text-[6vw] md:text-[2.5vw]">2026</h2></div>
+                <div>
+                  <h3 class="text-white text-[4.5vw] md:text-[1.8vw] mb-[0.5vw]">Montée en compétences & projets concrets</h3>
+                  <h4 class="text-white text-[3.2vw] md:text-[1.1vw] leading-[1.4]">TPs Linux avancés, DNS & Apache2, Load Balancer HAProxy, Active Directory. Construction du portfolio. La cybersécurité s'impose comme ma spécialisation cible.</h4>
+                </div>
+              </div>
+              <div class="tl-item reveal-left" style="transition-delay:0.3s">
+                <div class="min-w-[55px]"><h2 class="text-white text-[6vw] md:text-[2.5vw]">2027</h2></div>
+                <div>
+                  <h3 class="text-white text-[4.5vw] md:text-[1.8vw] mb-[0.5vw]">Obtention du BTS SIO → La suite commence</h3>
+                  <h4 class="text-white text-[3.2vw] md:text-[1.1vw] leading-[1.4]">Objectif Bachelor Cybersécurité, puis expert sécurité. Le BTS est la fondation d'un parcours orienté protection des systèmes et infrastructures.</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== PAGE 3 — COMPÉTENCES ===== -->
+        <div id="competences" class="page3 relative w-full" >
+          <div class="px-[2vw] md:px-[1.5vw] pb-[10vh]">
+            <div class="heading mb-[4vw] md:mb-[2vw]">
+              <h3 class="text-white leading-[1.05] text-[10vw] md:text-[6vw] reveal">Modules & <span>Compétences</span></h3>
+              <h4 class="text-white text-[3.5vw] md:text-[1.2vw] mt-[1vw] reveal">Les matières qui forgent mon expertise en SISR</h4>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-[2vw] md:gap-[1.5vw] mb-[6vw] md:mb-[4vw]">
+              <div class="module-card reveal">
+                <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]">🐧 Systèmes Linux</h2>
+                <ul>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Administration Ubuntu Server</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Gestion fichiers & permissions avancées</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Scripts Bash & automatisation</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">SetGID, Sticky Bit, audit système</h4></li>
+                </ul>
+              </div>
+              <div class="module-card reveal" style="transition-delay:0.1s">
+                <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]">🌐 Réseaux & Infrastructure</h2>
+                <ul>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Configuration DNS avec Bind9</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Serveurs web Apache2 & virtual hosts</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Load balancing avec HAProxy</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Architecture haute disponibilité</h4></li>
+                </ul>
+              </div>
+              <div class="module-card reveal" style="transition-delay:0.2s">
+                <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]">👥 Gestion des accès</h2>
+                <ul>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Utilisateurs & groupes Linux</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Permissions chmod / chown</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Active Directory Windows Server</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Politiques de sécurité GPO</h4></li>
+                </ul>
+              </div>
+              <div class="module-card reveal">
+                <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]">🛡️ Cybersécurité</h2>
+                <ul>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Principes fondamentaux de sécurité</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Analyse des vulnérabilités</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Cryptographie & protocoles sécurisés</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">RGPD & conformité</h4></li>
+                </ul>
+              </div>
+              <div class="module-card reveal" style="transition-delay:0.1s">
+                <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]">💼 Environnement pro</h2>
+                <ul>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">GLPI — gestion de parc IT</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Ticketing & support utilisateur</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Documentation technique</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">CEJM (éco, juridique, managérial)</h4></li>
+                </ul>
+              </div>
+              <div class="module-card reveal" style="transition-delay:0.2s">
+                <h2 class="text-white text-[5vw] md:text-[1.8vw] mb-[1vw]">🚀 Projets concrets</h2>
+                <ul>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">TPs Linux documentés & livrés</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Déploiement infra réseau complète</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Portfolio technique personnel</h4></li>
+                  <li><h4 class="text-white text-[3vw] md:text-[1vw] leading-[1.7]">Projets en conditions réelles</h4></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Bouton retour centré -->
+            <div class="flex justify-center pb-[8vh] reveal">
+              <a href="./index.html" class="buttondiv border border-white cursor-pointer px-[4vw] md:px-[2vw] py-[1.5vw] md:py-[0.65vw]">
+                <div class="links cursor-pointer h-[2rem] md:h-[2.6rem] overflow-hidden">
+                  <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Retour au portfolio</h2>
+                  <h2 class="text-white text-[4vw] md:text-[1.3vw] leading-[1]">Retour au portfolio</h2>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- fin smooth-content -->
+    </div><!-- fin smooth-wrapper -->
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
+
+    <script>
+      // ---- GSAP plugins ----
+      gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, ScrollToPlugin);
+
+      // ---- SCROLL SMOOTH (identique à l'index) ----
+      const smoother = ScrollSmoother.create({
+        smooth: 1,
+        effects: true,
+        smoothTouch: 0.1,
+      });
+
+      // ---- LAZY LOAD images ----
+      document.querySelectorAll('img[data-src]').forEach(img => {
+        img.src = img.dataset.src;
+      });
+
+      // ---- ANIMATION TITRE au chargement (même effet que l'index) ----
+      const landingText = SplitText.create(".maintext h1", { type: "chars", mask: "chars" });
+      gsap.from(landingText.chars, {
+        y: "100%",
+        duration: 1.3,
+        ease: "power2.out",
+        stagger: 0.03,
+        delay: 0.3,
+      });
+
+      // ---- NAVBAR hide/show au scroll ----
+      let lastScrollY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > lastScrollY) {
+          gsap.to("nav", { y: "-100%", duration: 0.5, ease: "power2.out" });
+        } else {
+          gsap.to("nav", { y: "0%", duration: 0.5, ease: "power2.out" });
+        }
+        lastScrollY = window.scrollY;
+      });
+
+      // ---- HOVER LINKS animation (identique à l'index) ----
+      document.querySelectorAll(".links").forEach(link => {
+        const first = link.querySelector("h3:nth-child(1), h2:nth-child(1)");
+        const second = link.querySelector("h3:nth-child(2), h2:nth-child(2)");
+        if (!first || !second) return;
+        const up = SplitText.create(first, { type: "chars" });
+        const down = SplitText.create(second, { type: "chars" });
+        let animating = false;
+        link.addEventListener("mouseenter", () => {
+          if (animating) return;
+          gsap.to(up.chars,   { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          animating = true;
+        });
+        link.addEventListener("mouseleave", () => {
+          gsap.to(up.chars,   { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut", onComplete: () => animating = false });
+        });
+      });
+
+      // ---- HOVER BUTTONS animation ----
+      document.querySelectorAll(".buttondiv").forEach(btn => {
+        const first = btn.querySelector("h2:nth-child(1)");
+        const second = btn.querySelector("h2:nth-child(2)");
+        if (!first || !second) return;
+        const up = SplitText.create(first, { type: "chars" });
+        const down = SplitText.create(second, { type: "chars" });
+        let animating = false;
+        btn.addEventListener("mouseenter", () => {
+          if (animating) return;
+          gsap.to(up.chars,   { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "-100%", duration: 0.3, stagger: 0.025, ease: "power3.inOut" });
+          animating = true;
+        });
+        btn.addEventListener("mouseleave", () => {
+          gsap.to(up.chars,   { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut" });
+          gsap.to(down.chars, { y: "0%", duration: 0.3, stagger: -0.025, ease: "power3.inOut", onComplete: () => animating = false });
+        });
+      });
+
+      // ---- SCROLL TO (liens de navigation) ----
+      document.querySelectorAll("[data-scroll-to]").forEach(el => {
+        el.addEventListener("click", () => {
+          gsap.to(window, { duration: 0.8, scrollTo: el.dataset.scrollTo, ease: "power2.out" });
+        });
+      });
+
+      // ---- REVEAL au scroll ----
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal, .reveal-left").forEach(el => obs.observe(el));
+    </script>
+  </body>
+</html>
